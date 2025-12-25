@@ -1,0 +1,108 @@
+CREATE TABLE departments (
+  department_id SERIAL PRIMARY KEY,
+  department_name varchar(50)
+);
+
+--------------------------------------
+
+CREATE TABLE employees (
+  employee_id serial PRIMARY KEY,
+  employee_name varchar(50),
+  department_id int REFERENCES departments (department_id),
+  salary decimal(10, 2),
+  hire_date DATE
+);
+
+----------------------------------------
+
+INSERT INTO
+  departments (department_name)
+VALUES
+  ('HR'),
+  ('Marketing'),
+  ('Finance'),
+  ('IT'),
+  ('Sales'),
+  ('Engineering'),
+  ('Customer Support'),
+  ('Administration'),
+  ('Research'),
+  ('Quality Assurance')
+  
+-------------------------------------------
+  
+INSERT INTO
+  employees (employee_name, department_id, salary, hire_date)
+VALUES
+  ('Arif Hossain', 3, 48000.00, '2019-03-15'),
+  ('Sabbir Rahman', 7, 62000.00, '2021-06-20'),
+  ('Imran Ahmed', 5, 70000.00, '2017-01-10'),
+  ('Rafiul Islam', 1, 45000.00, '2020-08-25'),
+  ('Tanvir Hasan', 9, 82000.00, '2016-02-14'),
+  ('Mehedi Hasan', 4, 56000.00, '2022-07-30'),
+  ('Shakil Ahmed', 3, 61000.00, '2018-12-01'),
+  ('Hasan Mahmud', 7, 64000.00, '2020-01-12'),
+  ('Rakibul Islam', 5, 55000.00, '2021-05-27'),
+  ('Sajid Khan', 1, 43000.00, '2022-11-03'),
+  ('Tahmid Rahman', 6, 50000.00, '2018-06-29'),
+  ('Naimur Rahman', 9, 88000.00, '2015-09-14'),
+  ('Fahim Chowdhury', 10, 76000.00, '2014-03-21'),
+  ('Ashik Hasan', 5, 62000.00, '2017-05-04'),
+  ('Saiful Islam', 2, 49000.00, '2019-09-01'),
+  ('Kamal Hossain', 1, 46000.00, '2018-01-17'),
+  ('Zubair Ahmed', 9, 91000.00, '2015-07-23'),
+  ('Mahmudul Hasan', 10, 84000.00, '2014-02-13'),
+  ('Rashed Karim', 4, 58000.00, '2020-10-30'),
+  ('Masud Rana', 6, 53000.00, '2022-04-06'),
+  ('Jahidul Islam', 8, 71000.00, '2021-03-19'),
+  ('Firoz Ahmed', 2, 47000.00, '2017-10-09'),
+  ('Anwar Hossain', 7, 67000.00, '2016-11-28'),
+  ('Mizanur Rahman', 3, 59000.00, '2020-08-11'),
+  ('Shahadat Hossain', 5, 60000.00, '2019-06-08'),
+  ('Nazmul Hasan', 6, 52000.00, '2018-09-05'),
+  ('Alamgir Kabir', 8, 69000.00, '2016-02-16'),
+  ('Delwar Hossain', 4, 54000.00, '2019-12-07'),
+  ('Biplob Ahmed', 2, 51000.00, '2018-11-05'),
+  ('Sohel Rana', 10, 78000.00, '2015-05-18');
+
+-- Inner join to retrive employee and department Information --
+SELECT *
+FROM employees
+JOIN departments ON employees.department_id = departments.department_id;
+
+-- Short Form (Can be used only when both primary key and foerign key name same in two tables) --
+SELECT *
+FROM employees JOIN departments USING (department_id);
+
+-- Show department name with average salary --
+SELECT department_name, round(avg(salary))
+FROM departments AS d 
+JOIN employees AS e ON d.department_id = e.department_id
+GROUP BY department_name;
+
+-- Count employees on each departments --
+SELECT department_name, COUNT(employee_name)
+FROM departments
+JOIN employees ON departments.department_id = employees.department_id
+GROUP BY department_name;
+
+-- Find the department name with the highest average salary --
+SELECT department_name, round(avg(salary)) AS avg_dept_salary
+FROM departments AS d
+JOIN employees AS e ON d.department_id = e.department_id
+GROUP BY department_name
+ORDER BY avg_dept_salary DESC LIMIT 1;
+
+-- Extract year from a date --
+SELECT EXTRACT(year from '2025-05-26'::date);
+
+-- Count employees hired each Year --
+SELECT EXTRACT(year from hire_date) AS hired_year, count(*)
+FROM employees
+GROUP BY hired_year;
+
+-- Count employees hired each Year (Order by highest count) --
+SELECT EXTRACT(year from hire_date) AS hired_year, COUNT(*)
+FROM employees
+GROUP BY hired_year
+ORDER BY COUNT DESC
